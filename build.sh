@@ -3,6 +3,7 @@ set -eu
 arch=$1
 test "$(uname -m)" = "$arch"
 root=$(pwd)
+(cd "$root/sources"; sha256sum -c SHA256SUMS)
 version=0.96
 commit=f392168771570b0fdc104c38dea6bbc2ce585710
 apk add --no-cache build-base autoconf automake pkgconf ncurses-dev ncurses-static jansson-dev jansson-static curl linux-headers binutils
