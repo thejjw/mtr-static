@@ -25,6 +25,14 @@ for binary in mtr mtr-packet; do
     cp "$binary" "$work/package/"
 done
 cp COPYING "$work/package/"
+mkdir "$work/package/licenses"
+curl -fLsS https://musl.libc.org/releases/musl-1.2.5.tar.gz -o "$work/musl.tar.gz"
+tar -xOzf "$work/musl.tar.gz" musl-1.2.5/COPYRIGHT > "$work/package/licenses/musl.txt"
+curl -fLsS https://github.com/akheron/jansson/releases/download/v2.14.1/jansson-2.14.1.tar.gz -o "$work/jansson.tar.gz"
+tar -xOzf "$work/jansson.tar.gz" jansson-2.14.1/LICENSE > "$work/package/licenses/jansson.txt"
+curl -fLsS https://invisible-mirror.net/archives/ncurses/current/ncurses-6.5-20251123.tgz -o "$work/ncurses.tar.gz"
+tar -xOzf "$work/ncurses.tar.gz" ncurses-6.5-20251123/COPYING > "$work/package/licenses/ncurses.txt"
+apk info -v > "$work/package/build-packages.txt"
 cat >"$work/package/run-mtr" <<'EOF'
 #!/bin/sh
 set -eu
@@ -35,7 +43,9 @@ EOF
 chmod +x "$work/package/run-mtr"
 cd "$work"
 ./package/run-mtr --report --report-cycles 2 --no-dns 127.0.0.1
-tar -czf "$root/dist/mtr-$version-$arch-linux-musl.tar.gz" -C package .
+bundle="mtr-$version-$arch-linux-musl"
+mv "$work/package" "$work/$bundle"
+tar -czf "$root/dist/$bundle.tar.gz" -C "$work" "$bundle"
 cp "$archive" "$root/dist/mtr-$version-$arch-source.tar.gz"
 cd "$root/dist"
 sha256sum ./*.tar.gz > SHA256SUMS

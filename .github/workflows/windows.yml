@@ -27,7 +27,7 @@ jobs:
           ./bootstrap.sh
           ./configure --without-gtk --without-jansson
           make -j2
-          cygcheck mtr.exe mtr-packet.exe
+          cygcheck ./mtr.exe ./mtr-packet.exe
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: mtr-windows-x64-candidate
