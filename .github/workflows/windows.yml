@@ -39,3 +39,22 @@ jobs:
           name: mtr-windows-x64-candidate
           path: mtr-windows-x64-candidate.zip
           if-no-files-found: error
+
+  test:
+    needs: build
+    runs-on: windows-2025
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mtr-windows-x64-candidate
+      - name: Test the extracted CLI from PowerShell
+        shell: pwsh
+        run: |
+          $bundle = Join-Path $env:RUNNER_TEMP 'MTR extracted bundle'
+          Expand-Archive -LiteralPath mtr-windows-x64-candidate.zip -DestinationPath $bundle
+          Push-Location $env:RUNNER_TEMP
+          $report = & (Join-Path $bundle 'run-mtr.cmd') --report --report-cycles 2 --no-dns 127.0.0.1
+          if ($LASTEXITCODE -ne 0 -or ($report -join "`n") -notmatch '127\.0\.0\.1\s+0\.0%') {
+            throw "MTR loopback report failed: $report"
+          }
+          $report
