@@ -33,6 +33,8 @@ jobs:
           cygcheck ./mtr.exe ./mtr-packet.exe
           cp /usr/bin/cygwin1.dll /usr/bin/cygncursesw-10.dll .
           cygcheck -c cygwin libncursesw10 > build-packages.txt
+          grep -Eq '^cygwin[[:space:]]+3\.6\.12-1[[:space:]]' build-packages.txt
+          grep -Eq '^libncursesw10[[:space:]]+6\.5\+20240427-1[[:space:]]' build-packages.txt
           printf '@echo off\r\nsetlocal\r\nset "PATH=%%~dp0;%%PATH%%"\r\nset "MTR_PACKET=mtr-packet.exe"\r\n"%%~dp0mtr.exe" %%*\r\n' > run-mtr.cmd
       - name: Package the candidate
         shell: pwsh
