@@ -28,8 +28,14 @@ jobs:
           ./configure --without-gtk --without-jansson
           make -j2
           cygcheck ./mtr.exe ./mtr-packet.exe
+          cp /usr/bin/cygwin1.dll /usr/bin/cygncursesw-10.dll .
+          cygcheck -c cygwin libncursesw10 > build-packages.txt
+          printf '@echo off\r\nsetlocal\r\nset "PATH=%%~dp0;%%PATH%%"\r\nset "MTR_PACKET=mtr-packet.exe"\r\n"%%~dp0mtr.exe" %%*\r\n' > run-mtr.cmd
+      - name: Package the candidate
+        shell: pwsh
+        run: Compress-Archive -LiteralPath upstream/mtr.exe,upstream/mtr-packet.exe,upstream/cygwin1.dll,upstream/cygncursesw-10.dll,upstream/build-packages.txt,upstream/run-mtr.cmd,upstream/COPYING -DestinationPath mtr-windows-x64-candidate.zip
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: mtr-windows-x64-candidate
-          path: upstream/*.exe
+          path: mtr-windows-x64-candidate.zip
           if-no-files-found: error

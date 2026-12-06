@@ -26,11 +26,11 @@ for binary in mtr mtr-packet; do
 done
 cp COPYING "$work/package/"
 mkdir "$work/package/licenses"
-curl -fLsS https://musl.libc.org/releases/musl-1.2.5.tar.gz -o "$work/musl.tar.gz"
+curl -fLsS https://distfiles.alpinelinux.org/distfiles/v3.23/musl-1.2.5.tar.gz -o "$work/musl.tar.gz"
 tar -xOzf "$work/musl.tar.gz" musl-1.2.5/COPYRIGHT > "$work/package/licenses/musl.txt"
 curl -fLsS https://github.com/akheron/jansson/releases/download/v2.14.1/jansson-2.14.1.tar.gz -o "$work/jansson.tar.gz"
 tar -xOzf "$work/jansson.tar.gz" jansson-2.14.1/LICENSE > "$work/package/licenses/jansson.txt"
-curl -fLsS https://invisible-mirror.net/archives/ncurses/current/ncurses-6.5-20251123.tgz -o "$work/ncurses.tar.gz"
+curl -fLsS https://distfiles.alpinelinux.org/distfiles/v3.23/ncurses-6.5-20251123.tgz -o "$work/ncurses.tar.gz"
 tar -xOzf "$work/ncurses.tar.gz" ncurses-6.5-20251123/COPYING > "$work/package/licenses/ncurses.txt"
 apk info -v > "$work/package/build-packages.txt"
 cat >"$work/package/run-mtr" <<'EOF'
@@ -42,7 +42,9 @@ exec "$here/mtr" "$@"
 EOF
 chmod +x "$work/package/run-mtr"
 cd "$work"
-./package/run-mtr --report --report-cycles 2 --no-dns 127.0.0.1
+./package/run-mtr --report --report-cycles 2 --no-dns 127.0.0.1 > "$work/loopback.txt"
+cat "$work/loopback.txt"
+grep -E "127\.0\.0\.1[[:space:]]+0\.0%" "$work/loopback.txt"
 bundle="mtr-$version-$arch-linux-musl"
 mv "$work/package" "$work/$bundle"
 tar -czf "$root/dist/$bundle.tar.gz" -C "$work" "$bundle"
