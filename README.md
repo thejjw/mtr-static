@@ -11,3 +11,6 @@ can select matching sources. Publish SHA256SUMS of the repacked ZIP and upstream
 GitHub Releases carry the original upstream source archives and upstream sources
 for the linked runtime libraries, alongside the binary archives and checksums.
 The GitHub-generated source archives contain the build recipes.
+
+The sources/ directory tracks the original archives and SHA-256 manifest.
+Build jobs consume these committed source files.

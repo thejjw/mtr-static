@@ -21,7 +21,7 @@ jobs:
         run: |
           export PATH=/usr/bin:$PATH
           mkdir upstream
-          curl -fsSL https://codeload.github.com/traviscross/mtr/tar.gz/f392168771570b0fdc104c38dea6bbc2ce585710 -o upstream.tar.gz
+          cp sources/mtr-0.96-source.tar.gz upstream.tar.gz
           echo "9ba4af3098fe64470b0839a40c1be3e1aa33a3bca03ff51bd5c7d5c7964adbb9  upstream.tar.gz" | sha256sum -c
           tar -xzf upstream.tar.gz -C upstream --strip-components=1
           cd upstream
