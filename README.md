@@ -7,3 +7,7 @@ repack the tested ZIP with the licenses under licenses/ and attach the exact
 Cygwin and ncurses source packages from the Cygwin mirror, plus the pinned MTR
 source. The candidate records and checks the DLL package versions so this step
 can select matching sources. Publish SHA256SUMS of the repacked ZIP and sources.
+
+GitHub Releases carry the original upstream source archives and sources
+for the linked runtime libraries, alongside the binary archives and checksums.
+The GitHub-generated source archives contain the build recipes.

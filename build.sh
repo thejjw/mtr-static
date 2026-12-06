@@ -53,5 +53,8 @@ bundle="mtr-$version-$arch-linux-musl"
 mv "$work/package" "$work/$bundle"
 tar -czf "$root/dist/$bundle.tar.gz" -C "$work" "$bundle"
 cp "$archive" "$root/dist/mtr-$version-$arch-source.tar.gz"
+cp "$work/musl.tar.gz" "$root/dist/musl-1.2.5.tar.gz"
+cp "$work/jansson.tar.gz" "$root/dist/jansson-2.14.1.tar.gz"
+cp "$work/ncurses.tar.gz" "$root/dist/ncurses-6.5-20251123.tgz"
 cd "$root/dist"
-sha256sum ./*.tar.gz > SHA256SUMS
+sha256sum ./*.tar.gz ./*.tgz > SHA256SUMS
