@@ -1,0 +1,33 @@
+name: Build Windows MTR candidate
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: cygwin/cygwin-install-action@cbd7f4df4203f563b16dee7511c809e08742504a
+        with:
+          packages: gcc-core make autoconf automake pkg-config libncurses-devel curl tar
+      - name: Build upstream MTR
+        shell: C:\cygwin\bin\bash.exe --noprofile --norc -e {0}
+        run: |
+          export PATH=/usr/bin:$PATH
+          mkdir upstream
+          curl -fsSL https://codeload.github.com/traviscross/mtr/tar.gz/f392168771570b0fdc104c38dea6bbc2ce585710 -o upstream.tar.gz
+          tar -xzf upstream.tar.gz -C upstream --strip-components=1
+          cd upstream
+          ./bootstrap.sh
+          ./configure --without-gtk --without-jansson
+          make -j2
+          cygcheck mtr.exe mtr-packet.exe
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mtr-windows-x64-candidate
+          path: upstream/*.exe
+          if-no-files-found: error
