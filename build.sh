@@ -27,10 +27,13 @@ done
 cp COPYING "$work/package/"
 mkdir "$work/package/licenses"
 curl -fLsS https://distfiles.alpinelinux.org/distfiles/v3.23/musl-1.2.5.tar.gz -o "$work/musl.tar.gz"
+printf '%s  %s\n' a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4 "$work/musl.tar.gz" | sha256sum -c
 tar -xOzf "$work/musl.tar.gz" musl-1.2.5/COPYRIGHT > "$work/package/licenses/musl.txt"
 curl -fLsS https://github.com/akheron/jansson/releases/download/v2.14.1/jansson-2.14.1.tar.gz -o "$work/jansson.tar.gz"
+printf '%s  %s\n' 2521cd51a9641d7a4e457f7215a4cd5bb176f690bc11715ddeec483e85d9e2b3 "$work/jansson.tar.gz" | sha256sum -c
 tar -xOzf "$work/jansson.tar.gz" jansson-2.14.1/LICENSE > "$work/package/licenses/jansson.txt"
 curl -fLsS https://distfiles.alpinelinux.org/distfiles/v3.23/ncurses-6.5-20251123.tgz -o "$work/ncurses.tar.gz"
+printf '%s  %s\n' 3fe6f4dd90f82900b837c41d6053a4c81585792181e36a5d7bab96f7349ad508 "$work/ncurses.tar.gz" | sha256sum -c
 tar -xOzf "$work/ncurses.tar.gz" ncurses-6.5-20251123/COPYING > "$work/package/licenses/ncurses.txt"
 apk info -v > "$work/package/build-packages.txt"
 cat >"$work/package/run-mtr" <<'EOF'
