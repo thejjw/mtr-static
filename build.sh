@@ -4,14 +4,14 @@ arch=$1
 test "$(uname -m)" = "$arch"
 root=$(pwd)
 (cd "$root/sources"; sha256sum -c SHA256SUMS)
-version=0.96
-commit=f392168771570b0fdc104c38dea6bbc2ce585710
+version=0.97
+commit=46bad4f9bc0428f4790c77a901ee50e69c4ac436
 apk add --no-cache build-base autoconf automake pkgconf ncurses-dev ncurses-static jansson-dev jansson-static curl linux-headers binutils
 test "$(apk info -v | grep -Ec '^(musl-dev-1\.2\.5-r24|jansson-static-2\.14\.1-r0|ncurses-static-6\.5_p20251123-r0)$')" -eq 3
 work=$(mktemp -d)
 archive=mtr-$version.tar.gz
 cp "$root/sources/mtr-$version-source.tar.gz" "$work/$archive"
-printf '%s  %s\n' 9ba4af3098fe64470b0839a40c1be3e1aa33a3bca03ff51bd5c7d5c7964adbb9 "$work/$archive" | sha256sum -c
+printf '%s  %s\n' ac1775a266b5eac080f6194ad7d0cc0c84116ba9b573a1d824206669effe6cf2 "$work/$archive" | sha256sum -c
 mkdir "$work/src" "$work/package" "$root/dist"
 tar -xzf "$work/$archive" -C "$work/src" --strip-components=1
 cd "$work/src"
