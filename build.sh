@@ -17,7 +17,9 @@ tar -xzf "$work/$archive" -C "$work/src" --strip-components=1
 cd "$work/src"
 printf '%s\n' "$version" > .tarball-version
 ./bootstrap.sh
-LDFLAGS=-static ./configure --without-gtk
+# MTR 0.97 on musl: curses.h declares addwstr only with this macro. Fixed after
+# the release by upstream PR 669 (3028aed4); drop the flag with the next version.
+CPPFLAGS=-D_XOPEN_SOURCE_EXTENDED=1 LDFLAGS=-static ./configure --without-gtk
 make -j2
 ./mtr --version | grep -F "$version"
 for binary in mtr mtr-packet; do
