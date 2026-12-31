@@ -21,15 +21,15 @@ jobs:
         run: |
           export PATH=/usr/bin:$PATH
           mkdir upstream
-          cp sources/mtr-0.96-source.tar.gz upstream.tar.gz
-          echo "9ba4af3098fe64470b0839a40c1be3e1aa33a3bca03ff51bd5c7d5c7964adbb9  upstream.tar.gz" | sha256sum -c
+          cp sources/mtr-0.97-source.tar.gz upstream.tar.gz
+          echo "ac1775a266b5eac080f6194ad7d0cc0c84116ba9b573a1d824206669effe6cf2  upstream.tar.gz" | sha256sum -c
           tar -xzf upstream.tar.gz -C upstream --strip-components=1
           cd upstream
-          echo 0.96 > .tarball-version
+          echo 0.97 > .tarball-version
           ./bootstrap.sh
           ./configure --without-gtk --without-jansson
           make -j2
-          ./mtr.exe --version | grep -F 0.96
+          ./mtr.exe --version | grep -F 0.97
           cygcheck ./mtr.exe ./mtr-packet.exe
           cp /usr/bin/cygwin1.dll /usr/bin/cygncursesw-10.dll .
           cygcheck -c cygwin libncursesw10 > build-packages.txt
@@ -59,7 +59,7 @@ jobs:
           Expand-Archive -LiteralPath mtr-windows-x64-candidate.zip -DestinationPath $bundle
           Push-Location $env:RUNNER_TEMP
           $report = & (Join-Path $bundle 'run-mtr.cmd') --report --report-cycles 2 --no-dns 127.0.0.1
-          if ($LASTEXITCODE -ne 0 -or ($report -join "`n") -notmatch '127\.0\.0\.1\s+0\.0%') {
+          if ($LASTEXITCODE -ne 0 -or ($report -join "`n") -notmatch '127\.0\.0\.1\s+0\.0+%') {
             throw "MTR loopback report failed: $report"
           }
           $report
