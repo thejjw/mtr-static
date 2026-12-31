@@ -7,7 +7,7 @@ root=$(pwd)
 version=0.97
 commit=46bad4f9bc0428f4790c77a901ee50e69c4ac436
 apk add --no-cache build-base autoconf automake pkgconf ncurses-dev ncurses-static jansson-dev jansson-static curl linux-headers binutils
-test "$(apk info -v | grep -Ec '^(musl-dev-1\.2\.5-r24|jansson-static-2\.14\.1-r0|ncurses-static-6\.5_p20251123-r0)$')" -eq 3
+test "$(apk info -v | grep -Ec '^(musl-dev-1\.2\.5-r25|jansson-static-2\.14\.1-r0|ncurses-static-6\.5_p20251123-r0)$')" -eq 3
 work=$(mktemp -d)
 archive=mtr-$version.tar.gz
 cp "$root/sources/mtr-$version-source.tar.gz" "$work/$archive"
@@ -49,7 +49,7 @@ chmod +x "$work/package/run-mtr"
 cd "$work"
 ./package/run-mtr --report --report-cycles 2 --no-dns 127.0.0.1 > "$work/loopback.txt"
 cat "$work/loopback.txt"
-grep -E "127\.0\.0\.1[[:space:]]+0\.0%" "$work/loopback.txt"
+grep -E "127\.0\.0\.1[[:space:]]+0\.0+%" "$work/loopback.txt"
 bundle="mtr-$version-$arch-linux-musl"
 mv "$work/package" "$work/$bundle"
 tar -czf "$root/dist/$bundle.tar.gz" -C "$work" "$bundle"

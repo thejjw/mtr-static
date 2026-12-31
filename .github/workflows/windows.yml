@@ -59,7 +59,7 @@ jobs:
           Expand-Archive -LiteralPath mtr-windows-x64-candidate.zip -DestinationPath $bundle
           Push-Location $env:RUNNER_TEMP
           $report = & (Join-Path $bundle 'run-mtr.cmd') --report --report-cycles 2 --no-dns 127.0.0.1
-          if ($LASTEXITCODE -ne 0 -or ($report -join "`n") -notmatch '127\.0\.0\.1\s+0\.0%') {
+          if ($LASTEXITCODE -ne 0 -or ($report -join "`n") -notmatch '127\.0\.0\.1\s+0\.0+%') {
             throw "MTR loopback report failed: $report"
           }
           $report
